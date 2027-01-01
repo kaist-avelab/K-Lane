@@ -55,7 +55,7 @@ def filter_pc_os64_with_roi_in_xy(pc_os64, list_roi_xy):
     list_pc_values = pc_os64['values'].tolist()
     pc_os64['values'] = np.array(list(filter(lambda point: \
         (point[0] > x_min) and (point[0] < x_max) and \
-        (point[1] > y_min) and (point[1] < y_max), list_pc_values)))
+        (point[1] > y_min) and (point[1] < y_max), list_pc_values))).reshape(-1, pc_os64['values'].shape[1])
     
     return pc_os64
 
@@ -65,7 +65,7 @@ def filter_pc_os64_with_roi_in_xyz(pc_os64, list_roi_xyz):
     pc_os64['values'] = np.array(list(filter(lambda point: \
         (point[0] > x_min) and (point[0] < x_max) and \
         (point[1] > y_min) and (point[1] < y_max) and \
-        (point[2] > z_min) and (point[2] < z_max), list_pc_values)))
+        (point[2] > z_min) and (point[2] < z_max), list_pc_values))).reshape(-1, pc_os64['values'].shape[1])
     
     return pc_os64
 
@@ -86,7 +86,7 @@ def append_image_index_to_pc_os64(pc_os64, list_roi_xy, list_grid_xy):
                                             int((xy[1]-y_min)/y_grid)], list_xy_values))
     
     # np.where convention
-    arr_xy_values = np.array(list_xy_values)
+    arr_xy_values = np.asarray(list_xy_values, dtype=np.intp).reshape(-1, 2)
     tuple_xy = (arr_xy_values[:,0], arr_xy_values[:,1])
 
     pc_os64.update({'img_idx': arr_xy_values})
